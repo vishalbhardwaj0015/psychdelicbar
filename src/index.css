@@ -4,7 +4,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ====== DARK THEME (default) ====== */
 :root {
   --bg-background: #0a0a0c;
   --bg-surface: #050507;
@@ -17,11 +16,8 @@
   --text-dim: #6b7280;
   --text-faint: #4b5563;
   --border-color: rgba(255, 255, 255, 0.1);
-  --glass-blur: blur(16px);
-  --overlay: rgba(0, 0, 0, 0.6);
 }
 
-/* ====== LIGHT THEME ====== */
 [data-theme="light"] {
   --bg-background: #f8f9fc;
   --bg-surface: #ffffff;
@@ -34,45 +30,33 @@
   --text-dim: #9ca3af;
   --text-faint: #d1d5db;
   --border-color: rgba(0, 0, 0, 0.08);
-  --glass-blur: blur(16px);
-  --overlay: rgba(0, 0, 0, 0.4);
 }
 
 @layer base {
   body {
-    @apply font-['Inter'];
-    background-color: var(--bg-background);
-    color: var(--text-foreground);
-    margin: 0;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    @apply font-sans antialiased bg-background text-foreground m-0 transition-colors duration-300;
   }
-
   h1, h2, h3, h4, h5, h6 {
-    @apply font-['Outfit'] tracking-tight;
+    @apply font-display tracking-tight;
+  }
+  input, select, textarea {
+    @apply text-foreground;
+  }
+  option {
+    @apply bg-surface text-foreground;
   }
 }
 
 @layer components {
   .glass-card {
-    background: var(--bg-card);
-    backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--border-color);
+    @apply bg-card backdrop-blur-2xl border border-border;
   }
-
   .btn-primary {
     @apply bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white px-8 py-3 rounded-full font-semibold transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-lg shadow-purple-500/20;
   }
-
   .nav-link {
-    @apply transition-colors duration-200 text-sm font-medium;
-    color: var(--text-muted);
+    @apply transition-colors duration-200 text-sm font-medium text-muted hover:text-foreground;
   }
-  .nav-link:hover {
-    color: var(--text-foreground);
-  }
-
   .text-gradient {
     @apply bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-blue-400 to-cyan-400;
   }

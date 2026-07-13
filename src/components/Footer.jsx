@@ -45,7 +45,7 @@ const Footer = () => {
               <input 
                 type="email" 
                 placeholder="Email address" 
-                className="bg-input border border-border rounded-lg px-4 py-2 text-sm w-full focus:outline-none focus:border-purple-500 transition-colors"
+                className="bg-input border border-border text-foreground rounded-lg px-4 py-2 text-sm w-full focus:outline-none focus:border-purple-500 transition-colors placeholder:text-dim"
               />
               <button className="bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded-lg text-sm transition-colors">
                 Join

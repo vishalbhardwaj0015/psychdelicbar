@@ -2,22 +2,26 @@
 export default {
   content: [
     "./index.html",
-    "./src/**/*.{js,jsx}",
+    "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {
       colors: {
         background: 'var(--bg-background)',
         surface: 'var(--bg-surface)',
+        card: 'var(--bg-card)',
+        'card-hover': 'var(--bg-card-hover)',
+        input: 'var(--bg-input)',
         foreground: 'var(--text-foreground)',
         muted: 'var(--text-muted)',
         secondary: 'var(--text-secondary)',
         dim: 'var(--text-dim)',
         faint: 'var(--text-faint)',
-        card: 'var(--bg-card)',
-        'card-hover': 'var(--bg-card-hover)',
         border: 'var(--border-color)',
-        input: 'var(--bg-input)',
+      },
+      fontFamily: {
+        sans: ['Inter', 'sans-serif'],
+        display: ['Outfit', 'sans-serif'],
       },
     },
   },
